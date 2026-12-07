@@ -26,6 +26,8 @@ export {
 export { maxhealth, dashboard, BRANDS, TYPE_SCALE, SPACE_SCALE } from "./tokens.js";
 export { toCss, toTailwindCss, toPrefabTheme } from "./compile.js";
 export { BASE_CSS } from "./base.js";
+export { contrastRatio, contrastIssues, relativeLuminance } from "./contrast.js";
+export type { ContrastIssue, Scheme } from "./contrast.js";
 
 import { maxhealth, dashboard } from "./tokens.js";
 import { toCss, toTailwindCss } from "./compile.js";

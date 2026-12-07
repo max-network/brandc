@@ -7,6 +7,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ### Added
 
+- **`contrastIssues`, `contrastRatio` and `relativeLuminance`.** A brand can now test that every
+  `X` / `X-foreground` pair (and `background` / `foreground`) clears WCAG 4.5:1 in both schemes,
+  for hex and `oklch()` values. dry.codes shipped white text on a 3.37:1 dark-mode primary because
+  nothing checked the pair, and myteacher keeps its own copy of this maths in a design script.
+  Both shipped brands have pairs under 4.5:1 today (`muted` light, `destructive` dark, `success`
+  light, `info` light, and `dashboard`'s `sidebar-primary`); the test lists them so nothing new
+  joins them, and retuning them is left to a separate change because it restyles every consumer.
+
+## [0.9.0] — 2026-11-04
+
+### Added
+
 - **`TYPE_SCALE` and `SPACE_SCALE` are exported.** The default type scale and spacing ramp (plus
   `measure`) both shipped brands use were a private constant, so a product brand that wanted the
   same rhythm copied the nine spacing values by hand (dry.codes and guido-manager both did). Spread
