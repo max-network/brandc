@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ## [Unreleased]
 
+<!-- Add new entries directly below. Keep this line: it makes a release merge conflict rather than file them under a published version. -->
+
 ### Added
 
 - **`contrastIssues`, `contrastRatio` and `relativeLuminance`.** A brand can now test that every
