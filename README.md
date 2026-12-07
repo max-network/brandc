@@ -140,6 +140,20 @@ A brand written from scratch can still take the shared rhythm instead of retypin
 `scalars: { ...TYPE_SCALE, ...SPACE_SCALE, radius: "8px", /* … */ }`, or only `SPACE_SCALE` when it
 sets its own type sizes.
 
+## Contrast check
+
+`contrastIssues(brand, min = 4.5)` returns every `X` / `X-foreground` pair (and `background` /
+`foreground`) whose WCAG contrast is below `min`, per scheme, as `{ token, scheme, ratio }`. It reads
+`#rgb`, `#rrggbb` and `oklch()` values and skips anything else (`var()`, `color-mix()`). Put it in a
+brand's test so a retune cannot ship an unreadable button:
+
+```ts
+import { contrastIssues, contrastRatio } from "brandc";
+
+expect(contrastIssues(myBrand)).toEqual([]);
+contrastRatio("#2ea043", "#ffffff"); // 3.37
+```
+
 ## Tailwind v4: brand your own app (the `scalars` gotcha)
 
 When a Tailwind v4 app defines its **own** brand and only wants to rebrand *colours* (keeping
